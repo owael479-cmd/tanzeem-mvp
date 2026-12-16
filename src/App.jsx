@@ -420,8 +420,9 @@ export default function App() {
           const rem = Math.max(0, b.totalQty - b.executedQty);
           return `• ${b.code} (${b.trade}): منفذ ${b.executedQty}/${b.totalQty} ${b.unit} (${pct}%) — متبقي ${rem} ${b.unit}`;
         })
-        .join("
-");
+        return `• ${b.code} (${b.trade}): منفذ ${b.executedQty}/${b.totalQty} ${b.unit} (${pct}%) — متبقي ${rem} ${b.unit}`;
+        })
+        .join("\n");
       reply = `نسبة الإنجاز الكلية لمشروع "${activeProject.nameAr}" هي ${projectMetrics.completionPct}%:
 ${lines}`;
     } else if (q.includes("مقاول") || q.includes("باطن") || q.includes("مستخلص")) {
