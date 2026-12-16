@@ -437,8 +437,7 @@ ${lines}`;
       const latestDocs = activeProject.documents
         .slice(0, 3)
         .map((d) => `• [${d.status}] ${d.title} (${d.timestamp})`)
-        .join("
-");
+        .join("\n");
       reply = `أحدث المستندات والتسليمات المسجلة في المشروع:
 ${latestDocs}`;
     } else {
